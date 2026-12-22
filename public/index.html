@@ -3,101 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mix Zone — онлайн търгове: дрехи, коли и всичко</title>
-<meta name="description" content="Mix Zone — онлайн търгове за дрехи, коли, техника, дом и всичко друго. Регистрирай се и наддавай.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff6a00'/><text x='50' y='68' font-size='52' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>M</text></svg>">
+<title>Mix Zone — онлайн търгове | Дрехи, коли, техника и всичко</title>
+<meta name="description" content="Mix Zone — онлайн търгове за дрехи, коли, камиони, техника, дом и всичко друго. Регистрирай се безплатно и наддавай.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23e94e1b'/><text x='50' y='70' font-size='54' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'>M</text></svg>">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f5f7;color:#14213d}
+:root{--navy:#0a2540;--navy2:#12365e;--orange:#e94e1b;--orange2:#ff6a00;--teal:#007a87;--bg:#eef1f4;--line:#d9e0e7;--mut:#5b6b7c;--green:#137333;--red:#c5221f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,system-ui,sans-serif;background:var(--bg);color:#172b3a;font-size:15px}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.top{background:#0b1f3a;color:#fff;position:sticky;top:0;z-index:20}
-.topin{max-width:1180px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 16px;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:900;letter-spacing:.5px}.logo span{color:#ff6a00}
-.search{flex:1;min-width:200px;display:flex}.search input{flex:1;padding:11px 14px;border:0;border-radius:10px 0 0 10px;font-size:16px}
-.search button{background:#ff6a00;color:#fff;border:0;padding:0 18px;border-radius:0 10px 10px 0;font-weight:700}
-.btn{background:#ff6a00;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
-.btn.ghost{background:transparent;border:1px solid #ffffff66;color:#fff}
-.btn.dark{background:#0b1f3a}.btn:disabled{opacity:.5;cursor:not-allowed}
-.hero{background:linear-gradient(120deg,#0b1f3a,#173a66);color:#fff}
-.heroin{max-width:1180px;margin:auto;padding:38px 16px}
-.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}.hero p{margin:0;opacity:.9;font-size:18px}
-.wrap{max-width:1180px;margin:auto;padding:18px 16px 60px}
-.cats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
-.cat{background:#fff;border:2px solid #e2e6ee;border-radius:999px;padding:9px 16px;font-weight:700}
-.cat.on{border-color:#ff6a00;color:#ff6a00}
-h2{margin:22px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0001;display:flex;flex-direction:column}
-.pic{height:170px;background:linear-gradient(135deg,#ffe8d6,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:76px}
+.util{background:var(--navy);color:#dbe7f3;font-size:13px}
+.utilin,.headin,.navin,.wrap,.heroin,.footin{max-width:1280px;margin:auto;padding-left:16px;padding-right:16px}
+.utilin{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+.util b{color:#fff}.util .u-links{display:flex;gap:18px;flex-wrap:wrap}
+header{background:#fff;box-shadow:0 1px 6px #0a25401f;position:sticky;top:0;z-index:30}
+.headin{display:flex;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo-mark{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;display:grid;place-items:center;font-size:28px;font-weight:900}
+.logo-txt{line-height:.95}.logo-txt b{font-size:27px;letter-spacing:-.5px;color:var(--navy)}.logo-txt b span{color:var(--orange)}
+.logo-txt small{display:block;font-size:11px;letter-spacing:2.2px;color:var(--mut);font-weight:700;margin-top:3px}
+.search{flex:1;display:flex;min-width:180px}
+.search select{border:2px solid var(--navy);border-right:0;border-radius:8px 0 0 8px;background:#f4f7fa;padding:0 8px;max-width:170px;font-weight:700;color:var(--navy)}
+.search input{flex:1;min-width:80px;border:2px solid var(--navy);border-left:0;padding:12px 14px;font-size:16px;outline:none}
+.search button{background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:0 8px 8px 0;padding:0 22px;font-weight:800}
+.head-actions{display:flex;align-items:center;gap:10px;flex:none}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:800}
+.btn:hover{background:#cf3f12}.btn.navy{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.acct{font-size:13px;color:var(--mut);text-align:center;line-height:1.25}.acct b{display:block;color:var(--navy);font-size:14px}
+nav.catnav{background:var(--navy2)}
+.navin{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.navin::-webkit-scrollbar{display:none}
+.navin button{background:none;border:0;color:#fff;padding:12px 15px;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent}
+.navin button:hover{background:#ffffff14}.navin button.on{border-bottom-color:var(--orange2);background:#ffffff1a}
+.hero{background:linear-gradient(100deg,#071d33 0%,#0a345e 55%,#0b5a66 100%);color:#fff;overflow:hidden}
+.heroin{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;align-items:center;padding-top:34px;padding-bottom:34px}
+.hero .kicker{color:#ffb59d;font-weight:900;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.hero h1{margin:8px 0 10px;font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-1px}
+.hero p{margin:0 0 20px;font-size:18px;color:#d8e6f2;max-width:640px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;max-width:620px}
+.hstat{background:#ffffff14;border:1px solid #ffffff2b;border-radius:12px;padding:12px}.hstat b{font-size:22px;display:block}.hstat span{font-size:12px;color:#c9d9e8}
+.hero-card{background:#fff;color:#172b3a;border-radius:16px;padding:18px;box-shadow:0 18px 40px #0005}
+.hero-card h3{margin:0 0 4px;color:var(--navy);font-size:19px}.hero-card .sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.mini{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e8edf2;cursor:pointer}
+.mini-pic{width:58px;height:48px;border-radius:8px;background:linear-gradient(135deg,#ffe8d6,#dbeafe);display:grid;place-items:center;font-size:30px;flex:none;overflow:hidden}
+.mini-pic img{width:100%;height:100%;object-fit:cover}.mini b{font-size:14px;display:block;line-height:1.25}
+.mini span{font-size:12px;color:var(--mut)}.mini .mp{margin-left:auto;text-align:right;font-weight:900;color:var(--navy);white-space:nowrap}
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trustin{max-width:1280px;margin:auto;padding:13px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust div{display:flex;gap:10px;align-items:center;font-size:13.5px}.trust i{font-style:normal;font-size:24px}.trust b{color:var(--navy)}
+.wrap{padding-top:22px;padding-bottom:64px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:24px 0 14px}
+.sec-head h2{margin:0;color:var(--navy);font-size:26px;letter-spacing:-.4px}.sec-head p{margin:4px 0 0;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;font-weight:800;color:var(--navy)}
+.tile:hover{border-color:var(--orange);box-shadow:0 6px 18px #0a254014}.tile i{font-style:normal;font-size:38px;display:block;margin-bottom:8px}
+.tile small{display:block;color:var(--mut);font-weight:600;margin-top:4px}
+.layout{display:grid;grid-template-columns:248px 1fr;gap:18px;align-items:start}
+aside{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:132px}
+aside h3{margin:0 0 12px;color:var(--navy);font-size:17px}
+.fcat{display:flex;justify-content:space-between;gap:8px;width:100%;background:none;border:0;border-radius:8px;padding:9px 10px;text-align:left;font-weight:700;color:#33475c}
+.fcat:hover{background:#f1f5f9}.fcat.on{background:#fff1e8;color:var(--orange)}.fcat span{background:#eef2f6;border-radius:999px;padding:1px 8px;font-size:12px}
+aside hr{border:0;border-top:1px solid #e8edf2;margin:16px 0}
+aside label{display:block;font-weight:800;color:var(--navy);margin:0 0 7px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+aside select,aside input{width:100%;padding:10px;border:1.5px solid #c7d2dd;border-radius:8px;font:inherit;background:#fff}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0}.check input{width:auto}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar b{color:var(--navy)}.toolbar .sp{flex:1}
+.toolbar select{padding:9px;border:1.5px solid #c7d2dd;border-radius:8px;font:inherit;font-weight:700}
+.viewbtns{display:flex;border:1.5px solid #c7d2dd;border-radius:8px;overflow:hidden}
+.viewbtns button{background:#fff;border:0;padding:9px 13px;font-weight:800;color:var(--mut)}.viewbtns button.on{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.card:hover{box-shadow:0 10px 26px #0a25401c;transform:translateY(-2px)}
+.pic{height:178px;background:linear-gradient(135deg,#ffe8d6,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;cursor:pointer}
 .pic img{width:100%;height:100%;object-fit:cover}
-.cardb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{margin:0;font-size:17px;line-height:1.3}
-.meta{color:#64748b;font-size:14px}
-.price{font-size:24px;font-weight:900;color:#0b1f3a}.price small{font-size:13px;color:#64748b;font-weight:600}
-.timer{font-weight:800;color:#d9480f}.timer.ended{color:#64748b}
-.card .btn{margin-top:auto;width:100%}
-.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:50}
+.badge{position:absolute;left:10px;top:10px;background:var(--navy);color:#fff;font-size:11px;font-weight:900;letter-spacing:.6px;padding:5px 8px;border-radius:6px;text-transform:uppercase}
+.badge.hot{background:var(--red)}
+.watch{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffffe8;font-size:18px;color:#7a8a9a;box-shadow:0 2px 8px #0002}
+.watch.on{color:var(--red)}
+.cardb{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.lotno{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.card h3{margin:0;font-size:16.5px;line-height:1.32;color:#122a3f;cursor:pointer;min-height:44px}
+.meta{color:var(--mut);font-size:13.5px}
+.bidbox{background:#f4f7fa;border:1px solid #e3eaf1;border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.bidbox small{color:var(--mut);font-weight:700}.price{font-size:23px;font-weight:900;color:var(--navy);line-height:1}
+.bidsn{text-align:right;font-weight:800;color:var(--teal)}
+.timer{font-weight:900;color:#b23c0e}.timer.soon{color:var(--red)}.timer.ended{color:var(--mut)}
+.closes{font-size:12.5px;color:var(--mut)}
+.card .btn{margin-top:auto;width:100%;padding:12px}
+.leading{color:var(--green);font-weight:900}
+.grid.list{grid-template-columns:1fr}
+.grid.list .card{flex-direction:row}.grid.list .pic{width:300px;height:auto;min-height:190px;flex:none}
+.grid.list .card h3{min-height:0}.grid.list .card .btn{width:auto;align-self:flex-start;padding:12px 34px}
+.empty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:42px;text-align:center;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.step .n{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;margin-bottom:10px}
+.step b{color:var(--navy);font-size:17px}.step p{color:var(--mut);line-height:1.5;margin:7px 0 0}
+.sellbanner{margin-top:26px;background:linear-gradient(100deg,var(--navy),#0b5a66);color:#fff;border-radius:16px;padding:28px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.sellbanner h2{margin:0 0 6px}.sellbanner p{margin:0;color:#d8e6f2}
+footer{background:#071d33;color:#b9cbdd;margin-top:10px}
+.footin{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px;padding-top:36px;padding-bottom:30px}
+footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
+.copy{border-top:1px solid #ffffff1f;padding:16px;text-align:center;font-size:13px}
+.modal{position:fixed;inset:0;background:#041627b8;display:none;align-items:flex-end;justify-content:center;z-index:60}
 .modal.open{display:flex}
-.sheet{background:#fff;width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px}
-@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
-.sheet h2{margin-top:0}
-label{display:block;font-weight:700;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:16px;font-family:inherit}
+.sheet{background:#fff;width:min(760px,100%);max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;padding:24px}
+@media(min-width:760px){.modal{align-items:center;padding:18px}.sheet{border-radius:18px}}
+.sheet h2{margin:14px 0 6px;color:var(--navy)}
+label.fl{display:block;font-weight:800;margin:13px 0 5px;color:var(--navy)}
+.sheet input,.sheet select,.sheet textarea{width:100%;padding:12px;border:1.5px solid #c7d2dd;border-radius:9px;font-size:16px;font-family:inherit}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.err{background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;margin:12px 0;display:none}
-.ok{background:#dcfce7;color:#166534;padding:10px 14px;border-radius:10px;margin:12px 0;display:none}
-.bidrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef2f7}
-.close{float:right;background:#eef2f7;border:0;width:36px;height:36px;border-radius:50%;font-size:18px}
-footer{background:#0b1f3a;color:#cbd5e1;padding:28px 16px;text-align:center}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.step{background:#fff;border-radius:16px;padding:18px}.step b{font-size:20px}
-.empty{background:#fff;border-radius:16px;padding:34px;text-align:center;color:#64748b}
+.err{background:#fee2e2;color:#991b1b;padding:11px 14px;border-radius:9px;margin:12px 0;display:none;font-weight:700}
+.ok{background:#dcfce7;color:#166534;padding:11px 14px;border-radius:9px;margin:12px 0;display:none;font-weight:700}
+.bidrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1f5}
+.close{float:right;background:#eef2f6;border:0;width:37px;height:37px;border-radius:50%;font-size:17px;font-weight:900}
+.detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.detail-grid .pic{height:280px;border-radius:14px}
+.spec{background:#f4f7fa;border-radius:12px;padding:14px}.spec div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #e3eaf1}.spec div:last-child{border:0}
+@media(max-width:980px){.heroin{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}aside{position:static}.trustin{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.footin{grid-template-columns:1fr 1fr}.search select{display:none}.search input{border-left:2px solid var(--navy);border-radius:8px 0 0 8px}}
+@media(max-width:620px){.headin{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%}.tiles{grid-template-columns:repeat(2,1fr)}.grid.list .card{flex-direction:column}.grid.list .pic{width:100%;height:178px}.detail-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(3,1fr)}.acct{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin">
-  <a class="logo" href="/">MIX<span>ZONE</span></a>
-  <form class="search" id="searchForm"><input id="q" placeholder="Търси: дрехи, кола, диван…"><button>Търси</button></form>
-  <button class="btn ghost" id="sellBtn">+ Продай</button>
-  <span id="authArea"></span>
-</div></header>
+<div class="util"><div class="utilin">
+  <div><b>Mix Zone</b> · Онлайн търгове за цяла България и Европа</div>
+  <div class="u-links"><a href="#how">Как работи</a><a href="#lots">Всички търгове</a><a href="#" onclick="sellFlow();return false">Продавай при нас</a><span>BG · EUR €</span></div>
+</div></div>
+
+<header>
+  <div class="headin">
+    <a class="logo" href="/" aria-label="Mix Zone">
+      <span class="logo-mark">M</span>
+      <span class="logo-txt"><b>MIX<span>ZONE</span></b><small>ОНЛАЙН ТЪРГОВЕ</small></span>
+    </a>
+    <form class="search" id="searchForm">
+      <select id="searchCat" aria-label="Категория"><option value="">Всички категории</option></select>
+      <input id="q" placeholder="Търси лот, марка, град… напр. дрехи, кола, София">
+      <button aria-label="Търси">🔍 Търси</button>
+    </form>
+    <div class="head-actions">
+      <button class="btn navy" onclick="sellFlow()">+ Продай</button>
+      <span id="authArea"></span>
+    </div>
+  </div>
+  <nav class="catnav"><div class="navin" id="topCats"></div></nav>
+</header>
 
 <section class="hero"><div class="heroin">
-  <h1>Търгове за дрехи, коли и всичко</h1>
-  <p>Регистрирай се безплатно, наддавай и печели на твоята цена.</p>
+  <div>
+    <div class="kicker">Търгове всеки ден · Безплатна регистрация</div>
+    <h1>Дрехи, коли, техника<br>и всичко — на търг.</h1>
+    <p>Наддавай онлайн за палети, автомобили, мебели, електроника и микс стока. Печели на твоята цена — отвсякъде.</p>
+    <div class="hero-cta">
+      <button class="btn" onclick="document.getElementById('lots').scrollIntoView({behavior:'smooth'})">Виж активните търгове</button>
+      <button class="btn ghost" onclick="sellFlow()">Пусни свой лот</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b id="statLots">—</b><span>активни лота</span></div>
+      <div class="hstat"><b id="statBids">—</b><span>оферти досега</span></div>
+      <div class="hstat"><b>0 €</b><span>регистрация</span></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>⏰ Приключват скоро</h3>
+    <div class="sub">Не изпускай последните минути — оферта в края удължава търга.</div>
+    <div id="closingSoon"><div class="meta">Зареждане…</div></div>
+  </div>
 </div></section>
 
-<main class="wrap">
-  <div class="cats" id="cats"></div>
-  <h2 id="listTitle">Активни търгове</h2>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" style="display:none">Няма лотове тук още. Бъди първият — натисни „Продай“.</div>
+<div class="trust"><div class="trustin">
+  <div><i>🛡️</i><span><b>Регистрирани участници</b><br>само с профил и телефон</span></div>
+  <div><i>⏱️</i><span><b>Честен край</b><br>последна оферта удължава с 2 мин</span></div>
+  <div><i>📍</i><span><b>Ясно място</b><br>виждаш къде е всеки лот</span></div>
+  <div><i>🤝</i><span><b>Свързваме се с печелившия</b><br>за плащане и вземане</span></div>
+</div></div>
 
-  <h2>Как работи</h2>
+<main class="wrap">
+  <div class="sec-head"><div><h2>Разгледай категориите</h2><p>От палет дрехи до автомобил — всичко на едно място.</p></div></div>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="sec-head" id="lots"><div><h2 id="listTitle">Активни търгове</h2><p id="listSub">Сортирани по най-скоро приключващи.</p></div></div>
+
+  <div class="layout">
+    <aside>
+      <h3>Филтри</h3>
+      <div id="sideCats"></div>
+      <hr>
+      <label for="maxPrice">Макс. текуща цена (€)</label>
+      <input id="maxPrice" type="number" min="0" placeholder="Без лимит">
+      <label class="check"><input type="checkbox" id="onlyActive" checked> Само активни</label>
+      <label class="check"><input type="checkbox" id="onlyWatched"> ❤️ Само следени</label>
+      <hr>
+      <button class="btn ghost" style="width:100%" onclick="resetFilters()">Изчисти филтрите</button>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <b id="resultCount">— лота</b><span class="sp"></span>
+        <label for="sortBy" style="font-weight:700;color:var(--mut)">Сортирай:</label>
+        <select id="sortBy">
+          <option value="ending">Приключват скоро</option>
+          <option value="newest">Най-нови</option>
+          <option value="priceAsc">Цена: ниска → висока</option>
+          <option value="priceDesc">Цена: висока → ниска</option>
+          <option value="bids">Най-много оферти</option>
+        </select>
+        <div class="viewbtns">
+          <button id="viewGrid" class="on" onclick="setView('grid')" title="Мрежа">▦</button>
+          <button id="viewList" onclick="setView('list')" title="Списък">☰</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" style="display:none">
+        <div style="font-size:44px">🔎</div><h3>Няма лотове по тези филтри</h3>
+        <p>Промени търсенето или бъди първият — пусни свой лот.</p>
+        <button class="btn" onclick="sellFlow()">+ Продай на търг</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="sec-head" id="how"><div><h2>Как работи Mix Zone</h2><p>Като големите европейски търгове — но просто и на български.</p></div></div>
   <div class="steps">
-    <div class="step"><b>1. Регистрирай се</b><p>Име, имейл и телефон — за минута.</p></div>
-    <div class="step"><b>2. Наддавай</b><p>Виждаш текущата цена и оставащото време. Оферта в последните 2 минути удължава търга.</p></div>
-    <div class="step"><b>3. Печелиш и плащаш</b><p>Свързваме се с теб за плащане и вземане/доставка. Плащане с карта ще добавим скоро.</p></div>
+    <div class="step"><div class="n">1</div><b>Регистрирай се</b><p>Име, имейл, телефон и парола. Безплатно е и става за минута.</p></div>
+    <div class="step"><div class="n">2</div><b>Избери лот</b><p>Разгледай категориите, мястото, текущата цена и кога приключва търгът.</p></div>
+    <div class="step"><div class="n">3</div><b>Наддавай</b><p>Въведи офертата си. Ако някой те надмине, виждаш го веднага в „Моите“.</p></div>
+    <div class="step"><div class="n">4</div><b>Печелиш</b><p>Свързваме се с теб за плащане и вземане или доставка на стоката.</p></div>
+  </div>
+
+  <div class="sellbanner">
+    <div><h2>Имаш стока за продаване?</h2><p>Палети, коли, техника, мебели — пусни лот и остави купувачите да се състезават.</p></div>
+    <button class="btn" onclick="sellFlow()">+ Пусни лот сега</button>
   </div>
 </main>
 
-<footer>Mix Zone · Онлайн търгове · Дрехи · Коли · Техника · Всичко<br>
-<small>Примерните лотове са за старт — реалните стоки се качват от „Продай“.</small></footer>
+<footer>
+  <div class="footin">
+    <div>
+      <a class="logo" href="/"><span class="logo-mark">M</span><span class="logo-txt"><b style="color:#fff">MIX<span>ZONE</span></b><small>ОНЛАЙН ТЪРГОВЕ</small></span></a>
+      <p>Онлайн търгове за дрехи, коли, камиони и техника, дом, електроника и всичко друго.</p>
+    </div>
+    <div><h4>Категории</h4><span id="footCats"></span></div>
+    <div><h4>Купувачи</h4><a href="#lots">Активни търгове</a><a href="#how">Как да наддавам</a><a href="#" onclick="authForm('register');return false">Регистрация</a></div>
+    <div><h4>Продавачи</h4><a href="#" onclick="sellFlow();return false">Пусни лот</a><a href="#how">Как работи</a><a href="#lots">Виж пазара</a></div>
+  </div>
+  <div class="copy">Mix Zone · Онлайн търгове · Примерните лотове са за старт — реалните стоки се качват от „Продай“.</div>
+</footer>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
 <script>
-let state={user:null,categories:[],lots:[]}, cat='', query='';
+let state={user:null,categories:[],lots:[]}, cat='', query='', view='grid';
+let watched=new Set(JSON.parse(localStorage.getItem('mz_watched')||'[]'));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n).toLocaleString('bg-BG')+' €';
+const CAT_ICON={'Дрехи':'👗','Коли':'🚗','Камиони и техника':'🚚','Дом и мебели':'🛋️','Електроника':'📺','Всичко друго':'📦'};
+const lotNo=l=>'Лот MZ-'+String(l.id).replace(/[^a-z0-9]/gi,'').slice(-6).toUpperCase();
+function leftMs(endsAt){return Date.parse(endsAt)-Date.now()}
 function left(endsAt){
-  let ms=Date.parse(endsAt)-Date.now();
+  let ms=leftMs(endsAt);
   if(ms<=0)return'Приключил';
   let s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
-  if(d)return`Остават ${d} д ${h} ч`;
-  if(h)return`Остават ${h} ч ${m} мин`;
-  return`Остават ${m}:${String(sec).padStart(2,'0')} мин`;
+  if(d)return`${d} д ${h} ч`;
+  if(h)return`${h} ч ${m} мин`;
+  return`${m}:${String(sec).padStart(2,'0')} мин`;
 }
+const closesTxt=l=>new Date(l.endsAt).toLocaleString('bg-BG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 async function api(path,opt={}){
   const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opt});
   const j=await r.json().catch(()=>({}));
@@ -108,48 +278,99 @@ async function load(){
   state=await api('/api/state?cat='+encodeURIComponent(cat)+'&q='+encodeURIComponent(query));
   render();
 }
+function visibleLots(){
+  let lots=[...state.lots];
+  const max=Number($('maxPrice').value);
+  if(max>0)lots=lots.filter(l=>l.currentPrice<=max);
+  if($('onlyActive').checked)lots=lots.filter(l=>!l.ended);
+  if($('onlyWatched').checked)lots=lots.filter(l=>watched.has(l.id));
+  const s=$('sortBy').value;
+  lots.sort((a,b)=>
+    s==='priceAsc'?a.currentPrice-b.currentPrice:
+    s==='priceDesc'?b.currentPrice-a.currentPrice:
+    s==='bids'?b.bidsCount-a.bidsCount:
+    s==='newest'?Date.parse(b.createdAt)-Date.parse(a.createdAt):
+    Date.parse(a.endsAt)-Date.parse(b.endsAt));
+  return lots;
+}
 function render(){
   $('authArea').innerHTML=state.user
-    ?`<button class="btn ghost" onclick="myPage()">${esc(state.user.name.split(' ')[0])} · Моите</button> <button class="btn ghost" onclick="logout()">Изход</button>`
-    :`<button class="btn" onclick="authForm('login')">Вход</button> <button class="btn ghost" onclick="authForm('register')">Регистрация</button>`;
-  $('cats').innerHTML=['',...state.categories].map(c=>
-    `<button class="cat ${c===cat?'on':''}" onclick="setCat('${esc(c)}')">${c||'Всички'}</button>`).join('');
-  $('listTitle').textContent=query?`Резултати за „${query}“`:(cat||'Активни търгове');
-  $('empty').style.display=state.lots.length?'none':'block';
-  $('grid').innerHTML=state.lots.map(card).join('');
+    ?`<button class="acct" style="background:none;border:0" onclick="myPage()">👤<b>${esc(state.user.name.split(' ')[0])}</b>Моите търгове</button>
+      <button class="btn ghost" onclick="logout()">Изход</button>`
+    :`<button class="acct" style="background:none;border:0" onclick="authForm('login')">👤<b>Вход</b>Моят профил</button>
+      <button class="btn" onclick="authForm('register')">Регистрация</button>`;
+  const all=['',...state.categories];
+  $('topCats').innerHTML=all.map(c=>`<button class="${c===cat?'on':''}" onclick="setCat('${esc(c)}')">${c?CAT_ICON[c]+' '+esc(c):'🏠 Всички търгове'}</button>`).join('');
+  $('searchCat').innerHTML=all.map(c=>`<option value="${esc(c)}" ${c===cat?'selected':''}>${c||'Всички категории'}</option>`).join('');
+  const counts={};state.lots.forEach(l=>counts[l.category]=(counts[l.category]||0)+1);
+  $('sideCats').innerHTML=all.map(c=>`<button class="fcat ${c===cat?'on':''}" onclick="setCat('${esc(c)}')">${c?CAT_ICON[c]+' '+esc(c):'Всички'}<span>${c?(counts[c]||0):state.lots.length}</span></button>`).join('');
+  $('tiles').innerHTML=state.categories.map(c=>`<button class="tile" onclick="setCat('${esc(c)}');document.getElementById('lots').scrollIntoView({behavior:'smooth'})"><i>${CAT_ICON[c]}</i>${esc(c)}<small>Виж лотовете →</small></button>`).join('');
+  $('footCats').innerHTML=state.categories.map(c=>`<a href="#lots" onclick="setCat('${esc(c)}')">${esc(c)}</a>`).join('');
+  const active=state.lots.filter(l=>!l.ended);
+  $('statLots').textContent=active.length;
+  $('statBids').textContent=state.lots.reduce((a,l)=>a+l.bidsCount,0);
+  $('closingSoon').innerHTML=active.slice(0,3).map(l=>`
+    <div class="mini" onclick="openLot('${l.id}')">
+      <div class="mini-pic">${l.image?`<img src="${esc(l.image)}" alt="">`:esc(l.emoji)}</div>
+      <div><b>${esc(l.title)}</b><span>⏰ ${left(l.endsAt)} · 📍 ${esc(l.location)}</span></div>
+      <div class="mp">${money(l.currentPrice)}<br><span>${l.bidsCount} оферти</span></div>
+    </div>`).join('')||'<div class="meta">Няма активни лотове.</div>';
+  $('listTitle').textContent=query?`Резултати за „${query}“`:(cat?cat:'Активни търгове');
+  const lots=visibleLots();
+  $('resultCount').textContent=lots.length+(lots.length===1?' лот':' лота');
+  $('empty').style.display=lots.length?'none':'block';
+  $('grid').className='grid'+(view==='list'?' list':'');
+  $('grid').innerHTML=lots.map(card).join('');
 }
 function card(l){
+  const soon=!l.ended&&leftMs(l.endsAt)<6*3600e3;
   return`<article class="card">
-    <div class="pic">${l.image?`<img src="${esc(l.image)}" alt="">`:esc(l.emoji)}</div>
+    <div class="pic" onclick="openLot('${l.id}')">
+      ${l.image?`<img src="${esc(l.image)}" alt="">`:esc(l.emoji)}
+      <span class="badge ${soon?'hot':''}">${l.ended?'Приключил':soon?'⏰ Приключва скоро':esc(l.category)}</span>
+      <button class="watch ${watched.has(l.id)?'on':''}" title="Следи лота" onclick="event.stopPropagation();toggleWatch('${l.id}')">${watched.has(l.id)?'❤️':'🤍'}</button>
+    </div>
     <div class="cardb">
-      <div class="meta">${esc(l.category)} · 📍 ${esc(l.location)}</div>
-      <h3>${esc(l.title)}</h3>
-      <div class="price">${money(l.currentPrice)} <small>${l.bidsCount?l.bidsCount+' оферти':'начална цена'}</small></div>
-      <div class="timer ${l.ended?'ended':''}" data-ends="${l.endsAt}">${left(l.endsAt)}</div>
-      ${l.youAreTop&&!l.ended?'<div style="color:#166534;font-weight:800">✓ Ти водиш</div>':''}
-      ${l.ended&&l.winner?`<div class="meta">Спечелил: ${esc(l.winner)}</div>`:''}
-      <button class="btn" onclick="openLot('${l.id}')">${l.ended?'Виж резултата':'Наддавай'}</button>
+      <div class="lotno">${lotNo(l)} · ${esc(l.category)}</div>
+      <h3 onclick="openLot('${l.id}')">${esc(l.title)}</h3>
+      <div class="meta">📍 ${esc(l.location)} · Продавач: ${esc(l.sellerName)}</div>
+      <div class="bidbox">
+        <small>${l.bidsCount?'Текуща оферта':'Начална цена'}</small><span class="bidsn">${l.bidsCount} оферти</span>
+        <span class="price">${money(l.currentPrice)}</span><span class="timer ${l.ended?'ended':soon?'soon':''}" data-ends="${l.endsAt}">⏰ ${left(l.endsAt)}</span>
+      </div>
+      <div class="closes">${l.ended?'Приключи':'Приключва'}: ${closesTxt(l)}</div>
+      ${l.youAreTop&&!l.ended?'<div class="leading">✓ Ти водиш в момента</div>':''}
+      ${l.ended&&l.winner?`<div class="meta">🏆 Спечелил: <b>${esc(l.winner)}</b></div>`:''}
+      <button class="btn" onclick="openLot('${l.id}')">${l.ended?'Виж резултата':'Наддавай сега'}</button>
     </div></article>`;
 }
-setInterval(()=>document.querySelectorAll('[data-ends]').forEach(e=>e.textContent=left(e.dataset.ends)),1000);
+setInterval(()=>document.querySelectorAll('[data-ends]').forEach(e=>e.textContent='⏰ '+left(e.dataset.ends)),1000);
 function setCat(c){cat=c;load()}
-$('searchForm').onsubmit=e=>{e.preventDefault();query=$('q').value.trim();load()};
+function setView(v){view=v;$('viewGrid').classList.toggle('on',v==='grid');$('viewList').classList.toggle('on',v==='list');render()}
+function toggleWatch(id){watched.has(id)?watched.delete(id):watched.add(id);localStorage.setItem('mz_watched',JSON.stringify([...watched]));render()}
+function resetFilters(){$('maxPrice').value='';$('onlyActive').checked=true;$('onlyWatched').checked=false;$('sortBy').value='ending';cat='';query='';$('q').value='';load()}
+['maxPrice','onlyActive','onlyWatched','sortBy'].forEach(id=>$(id).addEventListener('change',render));
+$('maxPrice').addEventListener('input',render);
+$('searchForm').onsubmit=e=>{e.preventDefault();query=$('q').value.trim();cat=$('searchCat').value;load().then(()=>document.getElementById('lots').scrollIntoView({behavior:'smooth'}))};
 function openSheet(html){$('sheet').innerHTML=html;$('modal').classList.add('open')}
 function closeSheet(){$('modal').classList.remove('open')}
 $('modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 function authForm(mode){
   openSheet(`<button class="close" onclick="closeSheet()">✕</button>
-  <h2>${mode==='register'?'Регистрация':'Вход'}</h2>
+  <div class="lotno">Mix Zone профил</div>
+  <h2>${mode==='register'?'Регистрация — безплатно':'Вход в профила'}</h2>
+  <p class="meta">${mode==='register'?'С профил можеш да наддаваш и да продаваш.':'Влез, за да наддаваш и да виждаш своите търгове.'}</p>
   <div class="err" id="err"></div>
-  ${mode==='register'?`<label>Име</label><input id="aName" autocomplete="name">
-  <label>Телефон</label><input id="aPhone" autocomplete="tel" placeholder="08…">`:''}
-  <label>Имейл</label><input id="aEmail" type="email" autocomplete="email">
-  <label>Парола</label><input id="aPass" type="password" autocomplete="${mode==='register'?'new-password':'current-password'}">
-  <p><button class="btn" style="width:100%" onclick="doAuth('${mode}')">${mode==='register'?'Създай профил':'Влез'}</button></p>
+  ${mode==='register'?`<label class="fl">Име</label><input id="aName" autocomplete="name">
+  <label class="fl">Телефон</label><input id="aPhone" autocomplete="tel" placeholder="08…">`:''}
+  <label class="fl">Имейл</label><input id="aEmail" type="email" autocomplete="email">
+  <label class="fl">Парола</label><input id="aPass" type="password" autocomplete="${mode==='register'?'new-password':'current-password'}">
+  <p><button class="btn" style="width:100%;padding:14px" onclick="doAuth('${mode}')">${mode==='register'?'Създай профил':'Влез'}</button></p>
   <p style="text-align:center">${mode==='register'
     ?'Имаш профил? <a href="#" onclick="authForm(\'login\');return false"><b>Влез</b></a>'
-    :'Нямаш профил? <a href="#" onclick="authForm(\'register\');return false"><b>Регистрирай се</b></a>'}</p>`);
+    :'Нямаш профил? <a href="#" onclick="authForm(\'register\');return false"><b>Регистрирай се безплатно</b></a>'}</p>`);
 }
 async function doAuth(mode){
   try{
@@ -164,20 +385,38 @@ async function logout(){await api('/api/logout',{method:'POST'});load()}
 function openLot(id){
   const l=state.lots.find(x=>x.id===id);if(!l)return;
   openSheet(`<button class="close" onclick="closeSheet()">✕</button>
-  <div class="pic" style="border-radius:14px">${l.image?`<img src="${esc(l.image)}" alt="">`:esc(l.emoji)}</div>
+  <div class="lotno">${lotNo(l)} · ${esc(l.category)}</div>
   <h2>${esc(l.title)}</h2>
-  <div class="meta">${esc(l.category)} · 📍 ${esc(l.location)} · Продавач: ${esc(l.sellerName)}</div>
-  <p>${esc(l.description)}</p>
-  <div class="price">${money(l.currentPrice)} <small>${l.bidsCount} оферти</small></div>
-  <div class="timer ${l.ended?'ended':''}" data-ends="${l.endsAt}">${left(l.endsAt)}</div>
-  <div class="err" id="err"></div><div class="ok" id="ok"></div>
-  ${l.ended?`<p><b>${l.winner?'Спечелил: '+esc(l.winner)+' за '+money(l.currentPrice):'Няма оферти.'}</b></p>`
-  :state.user?`<label>Твоята оферта (€) — минимум ${money(l.minBid)}</label>
-    <div class="row"><input id="bidAmt" type="number" min="${l.minBid}" value="${l.minBid}">
-    <button class="btn" onclick="doBid('${l.id}')">Наддай</button></div>`
-  :`<p><button class="btn" style="width:100%" onclick="authForm('register')">Регистрирай се и наддавай</button></p>`}
-  <h3>Оферти</h3>
-  ${l.bids.length?l.bids.map(b=>`<div class="bidrow"><span>${esc(b.bidder)}</span><b>${money(b.amount)}</b><span class="meta">${new Date(b.at).toLocaleString('bg-BG')}</span></div>`).join(''):'<p class="meta">Още няма оферти — бъди първият.</p>'}`);
+  <div class="detail-grid">
+    <div>
+      <div class="pic">${l.image?`<img src="${esc(l.image)}" alt="">`:esc(l.emoji)}
+        <button class="watch ${watched.has(l.id)?'on':''}" onclick="toggleWatch('${l.id}');openLot('${l.id}')">${watched.has(l.id)?'❤️':'🤍'}</button>
+      </div>
+      <h3>Описание</h3><p style="line-height:1.6">${esc(l.description)||'—'}</p>
+    </div>
+    <div>
+      <div class="spec">
+        <div><span>Текуща цена</span><b class="price">${money(l.currentPrice)}</b></div>
+        <div><span>Оферти</span><b>${l.bidsCount}</b></div>
+        <div><span>Оставащо време</span><b class="timer ${l.ended?'ended':''}" data-ends="${l.endsAt}">⏰ ${left(l.endsAt)}</b></div>
+        <div><span>Приключва</span><b>${closesTxt(l)}</b></div>
+        <div><span>Място</span><b>📍 ${esc(l.location)}</b></div>
+        <div><span>Продавач</span><b>${esc(l.sellerName)}</b></div>
+        <div><span>Начална цена</span><b>${money(l.startPrice)}</b></div>
+      </div>
+      <div class="err" id="err"></div><div class="ok" id="ok"></div>
+      ${l.ended?`<p><b>${l.winner?'🏆 Спечелил: '+esc(l.winner)+' за '+money(l.currentPrice):'Търгът приключи без оферти.'}</b></p>`
+      :state.user?`${l.youAreTop?'<p class="leading">✓ Ти водиш в момента</p>':''}
+        <label class="fl">Твоята оферта (€) — минимум ${money(l.minBid)}</label>
+        <div class="row"><input id="bidAmt" type="number" min="${l.minBid}" value="${l.minBid}">
+        <button class="btn" onclick="doBid('${l.id}')">Наддай</button></div>
+        <p class="meta">Оферта в последните 2 минути удължава търга с 2 минути.</p>`
+      :`<p><button class="btn" style="width:100%;padding:14px" onclick="authForm('register')">Регистрирай се и наддавай</button></p>
+        <p class="meta" style="text-align:center">Безплатно · само с профил</p>`}
+    </div>
+  </div>
+  <h3>История на офертите</h3>
+  ${l.bids.length?l.bids.map(b=>`<div class="bidrow"><span>👤 ${esc(b.bidder)}</span><b>${money(b.amount)}</b><span class="meta">${new Date(b.at).toLocaleString('bg-BG')}</span></div>`).join(''):'<p class="meta">Още няма оферти — бъди първият.</p>'}`);
 }
 async function doBid(id){
   try{
@@ -187,37 +426,43 @@ async function doBid(id){
   }catch(e){$('err').textContent=e.message;$('err').style.display='block'}
 }
 
-$('sellBtn').onclick=()=>{
+function sellFlow(){
   if(!state.user)return authForm('register');
   openSheet(`<button class="close" onclick="closeSheet()">✕</button>
-  <h2>Продай на търг</h2><div class="err" id="err"></div>
-  <label>Заглавие</label><input id="sTitle" placeholder="Напр. Палет дамски дрехи">
-  <div class="row"><div><label>Категория</label><select id="sCat">${state.categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
-  <div><label>Начална цена (€)</label><input id="sPrice" type="number" min="1" value="50"></div></div>
-  <div class="row"><div><label>Продължителност (дни)</label><select id="sDays"><option>1</option><option>3</option><option selected>5</option><option>7</option><option>14</option></select></div>
-  <div><label>Място</label><input id="sLoc" placeholder="София"></div></div>
-  <label>Описание</label><textarea id="sDesc" rows="4" placeholder="Какво е, състояние, размери, вземане/доставка…"></textarea>
-  <label>Снимка (https линк, по желание)</label><input id="sImg" placeholder="https://…">
-  <p><button class="btn" style="width:100%" onclick="doSell()">Пусни търга</button></p>`);
-};
+  <div class="lotno">Продавай в Mix Zone</div>
+  <h2>Пусни лот на търг</h2>
+  <p class="meta">Попълни стоката, началната цена и колко дни да върви търгът.</p>
+  <div class="err" id="err"></div>
+  <label class="fl">Заглавие</label><input id="sTitle" placeholder="Напр. Палет дамски дрехи — 80 броя">
+  <div class="row"><div><label class="fl">Категория</label><select id="sCat">${state.categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+  <div><label class="fl">Начална цена (€)</label><input id="sPrice" type="number" min="1" value="50"></div></div>
+  <div class="row"><div><label class="fl">Продължителност</label><select id="sDays"><option value="1">1 ден</option><option value="3">3 дни</option><option value="5" selected>5 дни</option><option value="7">7 дни</option><option value="14">14 дни</option></select></div>
+  <div><label class="fl">Място</label><input id="sLoc" placeholder="София"></div></div>
+  <label class="fl">Описание</label><textarea id="sDesc" rows="4" placeholder="Какво е, състояние, размери/брой, вземане или доставка…"></textarea>
+  <label class="fl">Снимка (https линк, по желание)</label><input id="sImg" placeholder="https://…">
+  <p><button class="btn" style="width:100%;padding:14px" onclick="doSell()">Пусни търга</button></p>`);
+}
 async function doSell(){
   try{
     await api('/api/lots',{method:'POST',body:JSON.stringify({
       title:$('sTitle').value,category:$('sCat').value,startPrice:Number($('sPrice').value),
       days:Number($('sDays').value),location:$('sLoc').value,description:$('sDesc').value,image:$('sImg').value.trim()})});
-    cat='';query='';closeSheet();await load();window.scrollTo({top:0,behavior:'smooth'});
+    cat='';query='';closeSheet();await load();
+    document.getElementById('lots').scrollIntoView({behavior:'smooth'});
   }catch(e){$('err').textContent=e.message;$('err').style.display='block'}
 }
 async function myPage(){
   try{
     const j=await api('/api/my');
-    openSheet(`<button class="close" onclick="closeSheet()">✕</button><h2>Моите търгове</h2>
-    <h3>Наддавам за</h3>${j.myBids.length?j.myBids.map(l=>`<div class="bidrow"><span>${esc(l.title)}</span><b>${money(l.currentPrice)}</b><span>${l.ended?'приключил':l.youAreTop?'✓ водиш':'надминат'}</span></div>`).join(''):'<p class="meta">Още няма.</p>'}
-    <h3>Продавам</h3>${j.myLots.length?j.myLots.map(l=>`<div class="bidrow"><span>${esc(l.title)}</span><b>${money(l.currentPrice)}</b><span>${l.bidsCount} оферти</span>${!l.bidsCount?`<button onclick="delLot('${l.id}')">Изтрий</button>`:''}</div>`).join(''):'<p class="meta">Още няма.</p>'}`);
+    openSheet(`<button class="close" onclick="closeSheet()">✕</button>
+    <div class="lotno">Моят профил</div><h2>Моите търгове</h2>
+    <h3>Наддавам за</h3>${j.myBids.length?j.myBids.map(l=>`<div class="bidrow"><span>${esc(l.title)}<br><small class="meta">${lotNo(l)} · ⏰ ${left(l.endsAt)}</small></span><b>${money(l.currentPrice)}</b><span>${l.ended?'приключил':l.youAreTop?'✓ водиш':'надминат'}</span></div>`).join(''):'<p class="meta">Още няма. Разгледай активните търгове.</p>'}
+    <h3>Продавам</h3>${j.myLots.length?j.myLots.map(l=>`<div class="bidrow"><span>${esc(l.title)}<br><small class="meta">${lotNo(l)} · ⏰ ${left(l.endsAt)}</small></span><b>${money(l.currentPrice)}</b><span>${l.bidsCount} оферти</span>${!l.bidsCount?`<button class="btn ghost" onclick="delLot('${l.id}')">Изтрий</button>`:''}</div>`).join(''):'<p class="meta">Още няма.</p>'}
+    <p><button class="btn" style="width:100%" onclick="sellFlow()">+ Пусни нов лот</button></p>`);
   }catch(e){alert(e.message)}
 }
 async function delLot(id){if(confirm('Изтриване на лота?')){await api('/api/lots/'+id,{method:'DELETE'});closeSheet();load()}}
-load().catch(e=>{$('grid').innerHTML='<div class="empty">Грешка при зареждане.</div>'});
+load().catch(()=>{$('grid').innerHTML='<div class="empty">Грешка при зареждане. Опитай да презаредиш страницата.</div>'});
 </script>
 </body>
 </html>
