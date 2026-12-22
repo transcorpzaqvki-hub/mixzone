@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mix Zone — онлайн търгове: дрехи, коли и всичко</title>
+<meta name="description" content="Mix Zone — онлайн търгове за дрехи, коли, техника, дом и всичко друго. Регистрирай се и наддавай.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff6a00'/><text x='50' y='68' font-size='52' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>M</text></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f5f7;color:#14213d}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.top{background:#0b1f3a;color:#fff;position:sticky;top:0;z-index:20}
+.topin{max-width:1180px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;letter-spacing:.5px}.logo span{color:#ff6a00}
+.search{flex:1;min-width:200px;display:flex}.search input{flex:1;padding:11px 14px;border:0;border-radius:10px 0 0 10px;font-size:16px}
+.search button{background:#ff6a00;color:#fff;border:0;padding:0 18px;border-radius:0 10px 10px 0;font-weight:700}
+.btn{background:#ff6a00;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid #ffffff66;color:#fff}
+.btn.dark{background:#0b1f3a}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{background:linear-gradient(120deg,#0b1f3a,#173a66);color:#fff}
+.heroin{max-width:1180px;margin:auto;padding:38px 16px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}.hero p{margin:0;opacity:.9;font-size:18px}
+.wrap{max-width:1180px;margin:auto;padding:18px 16px 60px}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.cat{background:#fff;border:2px solid #e2e6ee;border-radius:999px;padding:9px 16px;font-weight:700}
+.cat.on{border-color:#ff6a00;color:#ff6a00}
+h2{margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0001;display:flex;flex-direction:column}
+.pic{height:170px;background:linear-gradient(135deg,#ffe8d6,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:76px}
+.pic img{width:100%;height:100%;object-fit:cover}
+.cardb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.meta{color:#64748b;font-size:14px}
+.price{font-size:24px;font-weight:900;color:#0b1f3a}.price small{font-size:13px;color:#64748b;font-weight:600}
+.timer{font-weight:800;color:#d9480f}.timer.ended{color:#64748b}
+.card .btn{margin-top:auto;width:100%}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
+.sheet h2{margin-top:0}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:16px;font-family:inherit}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.err{background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;margin:12px 0;display:none}
+.ok{background:#dcfce7;color:#166534;padding:10px 14px;border-radius:10px;margin:12px 0;display:none}
+.bidrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef2f7}
+.close{float:right;background:#eef2f7;border:0;width:36px;height:36px;border-radius:50%;font-size:18px}
+footer{background:#0b1f3a;color:#cbd5e1;padding:28px 16px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:#fff;border-radius:16px;padding:18px}.step b{font-size:20px}
+.empty{background:#fff;border-radius:16px;padding:34px;text-align:center;color:#64748b}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="logo" href="/">MIX<span>ZONE</span></a>
+  <form class="search" id="searchForm"><input id="q" placeholder="Търси: дрехи, кола, диван…"><button>Търси</button></form>
+  <button class="btn ghost" id="sellBtn">+ Продай</button>
+  <span id="authArea"></span>
+</div></header>
+
+<section class="hero"><div class="heroin">
+  <h1>Търгове за дрехи, коли и всичко</h1>
+  <p>Регистрирай се безплатно, наддавай и печели на твоята цена.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="cats" id="cats"></div>
+  <h2 id="listTitle">Активни търгове</h2>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">Няма лотове тук още. Бъди първият — натисни „Продай“.</div>
+
+  <h2>Как работи</h2>
+  <div class="steps">
+    <div class="step"><b>1. Регистрирай се</b><p>Име, имейл и телефон — за минута.</p></div>
+    <div class="step"><b>2. Наддавай</b><p>Виждаш текущата цена и оставащото време. Оферта в последните 2 минути удължава търга.</p></div>
+    <div class="step"><b>3. Печелиш и плащаш</b><p>Свързваме се с теб за плащане и вземане/доставка. Плащане с карта ще добавим скоро.</p></div>
+  </div>
+</main>
+
+<footer>Mix Zone · Онлайн търгове · Дрехи · Коли · Техника · Всичко<br>
+<small>Примерните лотове са за старт — реалните стоки се качват от „Продай“.</small></footer>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+let state={user:null,categories:[],lots:[]}, cat='', query='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n).toLocaleString('bg-BG')+' €';
+function left(endsAt){
+  let ms=Date.parse(endsAt)-Date.now();
+  if(ms<=0)return'Приключил';
+  let s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+  if(d)return`Остават ${d} д ${h} ч`;
+  if(h)return`Остават ${h} ч ${m} мин`;
+  return`Остават ${m}:${String(sec).padStart(2,'0')} мин`;
+}
+async function api(path,opt={}){
+  const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opt});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||'Грешка');
+  return j;
+}
+async function load(){
+  state=await api('/api/state?cat='+encodeURIComponent(cat)+'&q='+encodeURIComponent(query));
+  render();
+}
+function render(){
+  $('authArea').innerHTML=state.user
+    ?`<button class="btn ghost" onclick="myPage()">${esc(state.user.name.split(' ')[0])} · Моите</button> <button class="btn ghost" onclick="logout()">Изход</button>`
+    :`<button class="btn" onclick="authForm('login')">Вход</button> <button class="btn ghost" onclick="authForm('register')">Регистрация</button>`;
+  $('cats').innerHTML=['',...state.categories].map(c=>
+    `<button class="cat ${c===cat?'on':''}" onclick="setCat('${esc(c)}')">${c||'Всички'}</button>`).join('');
+  $('listTitle').textContent=query?`Резултати за „${query}“`:(cat||'Активни търгове');
+  $('empty').style.display=state.lots.length?'none':'block';
+  $('grid').innerHTML=state.lots.map(card).join('');
+}
+function card(l){
+  return`<article class="card">
+    <div class="pic">${l.image?`<img src="${esc(l.image)}" alt="">`:esc(l.emoji)}</div>
+    <div class="cardb">
+      <div class="meta">${esc(l.category)} · 📍 ${esc(l.location)}</div>
+      <h3>${esc(l.title)}</h3>
+      <div class="price">${money(l.currentPrice)} <small>${l.bidsCount?l.bidsCount+' оферти':'начална цена'}</small></div>
+      <div class="timer ${l.ended?'ended':''}" data-ends="${l.endsAt}">${left(l.endsAt)}</div>
+      ${l.youAreTop&&!l.ended?'<div style="color:#166534;font-weight:800">✓ Ти водиш</div>':''}
+      ${l.ended&&l.winner?`<div class="meta">Спечелил: ${esc(l.winner)}</div>`:''}
+      <button class="btn" onclick="openLot('${l.id}')">${l.ended?'Виж резултата':'Наддавай'}</button>
+    </div></article>`;
+}
+setInterval(()=>document.querySelectorAll('[data-ends]').forEach(e=>e.textContent=left(e.dataset.ends)),1000);
+function setCat(c){cat=c;load()}
+$('searchForm').onsubmit=e=>{e.preventDefault();query=$('q').value.trim();load()};
+function openSheet(html){$('sheet').innerHTML=html;$('modal').classList.add('open')}
+function closeSheet(){$('modal').classList.remove('open')}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
+
+function authForm(mode){
+  openSheet(`<button class="close" onclick="closeSheet()">✕</button>
+  <h2>${mode==='register'?'Регистрация':'Вход'}</h2>
+  <div class="err" id="err"></div>
+  ${mode==='register'?`<label>Име</label><input id="aName" autocomplete="name">
+  <label>Телефон</label><input id="aPhone" autocomplete="tel" placeholder="08…">`:''}
+  <label>Имейл</label><input id="aEmail" type="email" autocomplete="email">
+  <label>Парола</label><input id="aPass" type="password" autocomplete="${mode==='register'?'new-password':'current-password'}">
+  <p><button class="btn" style="width:100%" onclick="doAuth('${mode}')">${mode==='register'?'Създай профил':'Влез'}</button></p>
+  <p style="text-align:center">${mode==='register'
+    ?'Имаш профил? <a href="#" onclick="authForm(\'login\');return false"><b>Влез</b></a>'
+    :'Нямаш профил? <a href="#" onclick="authForm(\'register\');return false"><b>Регистрирай се</b></a>'}</p>`);
+}
+async function doAuth(mode){
+  try{
+    const b={email:$('aEmail').value,password:$('aPass').value};
+    if(mode==='register'){b.name=$('aName').value;b.phone=$('aPhone').value}
+    await api('/api/'+mode,{method:'POST',body:JSON.stringify(b)});
+    closeSheet();await load();
+  }catch(e){$('err').textContent=e.message;$('err').style.display='block'}
+}
+async function logout(){await api('/api/logout',{method:'POST'});load()}
+
+function openLot(id){
+  const l=state.lots.find(x=>x.id===id);if(!l)return;
+  openSheet(`<button class="close" onclick="closeSheet()">✕</button>
+  <div class="pic" style="border-radius:14px">${l.image?`<img src="${esc(l.image)}" alt="">`:esc(l.emoji)}</div>
+  <h2>${esc(l.title)}</h2>
+  <div class="meta">${esc(l.category)} · 📍 ${esc(l.location)} · Продавач: ${esc(l.sellerName)}</div>
+  <p>${esc(l.description)}</p>
+  <div class="price">${money(l.currentPrice)} <small>${l.bidsCount} оферти</small></div>
+  <div class="timer ${l.ended?'ended':''}" data-ends="${l.endsAt}">${left(l.endsAt)}</div>
+  <div class="err" id="err"></div><div class="ok" id="ok"></div>
+  ${l.ended?`<p><b>${l.winner?'Спечелил: '+esc(l.winner)+' за '+money(l.currentPrice):'Няма оферти.'}</b></p>`
+  :state.user?`<label>Твоята оферта (€) — минимум ${money(l.minBid)}</label>
+    <div class="row"><input id="bidAmt" type="number" min="${l.minBid}" value="${l.minBid}">
+    <button class="btn" onclick="doBid('${l.id}')">Наддай</button></div>`
+  :`<p><button class="btn" style="width:100%" onclick="authForm('register')">Регистрирай се и наддавай</button></p>`}
+  <h3>Оферти</h3>
+  ${l.bids.length?l.bids.map(b=>`<div class="bidrow"><span>${esc(b.bidder)}</span><b>${money(b.amount)}</b><span class="meta">${new Date(b.at).toLocaleString('bg-BG')}</span></div>`).join(''):'<p class="meta">Още няма оферти — бъди първият.</p>'}`);
+}
+async function doBid(id){
+  try{
+    await api(`/api/lots/${id}/bid`,{method:'POST',body:JSON.stringify({amount:Number($('bidAmt').value)})});
+    await load();openLot(id);
+    const ok=$('ok');if(ok){ok.textContent='✓ Офертата е приета. Ти водиш!';ok.style.display='block'}
+  }catch(e){$('err').textContent=e.message;$('err').style.display='block'}
+}
+
+$('sellBtn').onclick=()=>{
+  if(!state.user)return authForm('register');
+  openSheet(`<button class="close" onclick="closeSheet()">✕</button>
+  <h2>Продай на търг</h2><div class="err" id="err"></div>
+  <label>Заглавие</label><input id="sTitle" placeholder="Напр. Палет дамски дрехи">
+  <div class="row"><div><label>Категория</label><select id="sCat">${state.categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+  <div><label>Начална цена (€)</label><input id="sPrice" type="number" min="1" value="50"></div></div>
+  <div class="row"><div><label>Продължителност (дни)</label><select id="sDays"><option>1</option><option>3</option><option selected>5</option><option>7</option><option>14</option></select></div>
+  <div><label>Място</label><input id="sLoc" placeholder="София"></div></div>
+  <label>Описание</label><textarea id="sDesc" rows="4" placeholder="Какво е, състояние, размери, вземане/доставка…"></textarea>
+  <label>Снимка (https линк, по желание)</label><input id="sImg" placeholder="https://…">
+  <p><button class="btn" style="width:100%" onclick="doSell()">Пусни търга</button></p>`);
+};
+async function doSell(){
+  try{
+    await api('/api/lots',{method:'POST',body:JSON.stringify({
+      title:$('sTitle').value,category:$('sCat').value,startPrice:Number($('sPrice').value),
+      days:Number($('sDays').value),location:$('sLoc').value,description:$('sDesc').value,image:$('sImg').value.trim()})});
+    cat='';query='';closeSheet();await load();window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){$('err').textContent=e.message;$('err').style.display='block'}
+}
+async function myPage(){
+  try{
+    const j=await api('/api/my');
+    openSheet(`<button class="close" onclick="closeSheet()">✕</button><h2>Моите търгове</h2>
+    <h3>Наддавам за</h3>${j.myBids.length?j.myBids.map(l=>`<div class="bidrow"><span>${esc(l.title)}</span><b>${money(l.currentPrice)}</b><span>${l.ended?'приключил':l.youAreTop?'✓ водиш':'надминат'}</span></div>`).join(''):'<p class="meta">Още няма.</p>'}
+    <h3>Продавам</h3>${j.myLots.length?j.myLots.map(l=>`<div class="bidrow"><span>${esc(l.title)}</span><b>${money(l.currentPrice)}</b><span>${l.bidsCount} оферти</span>${!l.bidsCount?`<button onclick="delLot('${l.id}')">Изтрий</button>`:''}</div>`).join(''):'<p class="meta">Още няма.</p>'}`);
+  }catch(e){alert(e.message)}
+}
+async function delLot(id){if(confirm('Изтриване на лота?')){await api('/api/lots/'+id,{method:'DELETE'});closeSheet();load()}}
+load().catch(e=>{$('grid').innerHTML='<div class="empty">Грешка при зареждане.</div>'});
+</script>
+</body>
+</html>
