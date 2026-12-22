@@ -1,0 +1,1 @@
+{"description":"Mix Zone — онлайн търгове: дрехи, коли и всичко","engines":{"node":">=22"},"name":"mixzone","private":true,"scripts":{"start":"node server.js"},"type":"module","version":"1.0.0"}
